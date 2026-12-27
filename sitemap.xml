@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://cha0smagick.github.io/ufo-toolkit-worldwide-sightings-website/</loc>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cha0smagick.github.io/ufo-toolkit-worldwide-sightings-website/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cha0smagick.github.io/ufo-toolkit-worldwide-sightings-website/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cha0smagick.github.io/ufo-toolkit-worldwide-sightings-website/?lang=pt"/>
+  </url>
+  <url>
+    <loc>https://cha0smagick.github.io/ufo-toolkit-worldwide-sightings-website/privacy.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+</urlset>
