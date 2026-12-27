@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacidad — UFO Toolkit Worldwide Sightings</title>
-  <meta name="description" content="Política de privacidad del mapa público de avistamientos UFO Toolkit: qué datos se publican, cuáles no y cómo pedir su eliminación.">
+  <meta name="description" content="Política de privacidad del mapa público de avistamientos UFO Toolkit: sitio de solo consulta; los envíos anónimos se hacen únicamente desde la app Android.">
   <meta name="theme-color" content="#070B12">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
@@ -33,10 +33,10 @@
 
   <article class="legal">
     <h1>Privacidad</h1>
-    <p class="lang-note">Español · <a href="#english">English version below</a> · Última revisión: 27 de diciembre de 2026</p>
+    <p class="lang-note">Español · <a href="#english">English version below</a> · Última revisión: 28 de diciembre de 2026</p>
 
     <div class="box">
-      <strong>Resumen:</strong> este sitio no tiene cuentas, anuncios ni analítica. Solo se publica lo que tú envías al mapa comunitario, y lo publicas de forma anónima. La ubicación se redondea a ~1 km por defecto y las fotos se re-codifican para borrar sus metadatos EXIF/GPS antes de subirlas.
+      <strong>Resumen:</strong> este sitio es solo de consulta. No tiene cuentas, anuncios ni analítica y aquí no se envían reportes: los reportes de la comunidad se envían únicamente desde la app Android UFO Toolkit, de forma anónima. La ubicación se redondea a ~1 km por defecto y las fotos se recodifican en el teléfono para borrar sus metadatos EXIF/GPS antes de subirlas.
     </div>
 
     <h2>1. Responsable</h2>
@@ -44,48 +44,50 @@
 
     <h2>2. Qué datos trata este sitio</h2>
     <ul>
-      <li><strong>Datos de envío público (los aporta el autor):</strong> título, descripción, forma, fecha y hora observada, lugar o ciudad (texto opcional), apodo (opcional; si se deja vacío se muestra «Anónimo»), coordenadas (redondeadas a ~1 km salvo que el autor marque «ubicación exacta») y foto opcional.</li>
-      <li><strong>Datos técnicos anti-abuso (no públicos):</strong> un identificador aleatorio por dispositivo/navegador guardado en tu navegador (<code>localStorage</code>) para limitar envíos (3 por hora y 8 al día por dispositivo), y un hash SHA-256 de tu dirección IP para limitar envíos masivos por red. No se muestra la IP ni el identificador.</li>
-      <li><strong>Datos de navegación:</strong> este sitio es estático (GitHub Pages) y no usa cookies propias ni herramientas de analítica. El idioma elegido se guarda en <code>localStorage</code>.</li>
+      <li><strong>Este sitio no tiene formularios ni recoge datos personales.</strong> Solo muestra el archivo histórico (incluido en la propia página) y los reportes públicos de la comunidad enviados desde la app.</li>
+      <li><strong>Preferencia de idioma:</strong> se guarda en el <code>localStorage</code> de tu navegador (ES/EN/PT). No se usan cookies propias ni herramientas de analítica.</li>
+      <li><strong>Servicios de terceros al cargar la página:</strong> las teselas del mapa se piden a Esri, que recibe la zona del mapa visualizada y tu dirección IP. El sitio es estático y se aloja en GitHub Pages, que registra las peticiones habituales de un servidor web.</li>
     </ul>
-    <p>Los envíos se almacenan en Supabase (región São Paulo, Brasil), que actúa como encargado del tratamiento. Las fotos y los envíos publicados son visibles públicamente en este mapa y en la app UFO Toolkit.</p>
 
-    <h2>3. Finalidad y base legal</h2>
-    <p>La finalidad es publicar y moderar reportes de avistamientos en un mapa mundial abierto. La base legal es tu consentimiento al enviar el formulario y, para los datos anti-abuso, nuestro interés legítimo en prevenir spam y abuso. No se usan para publicidad ni se venden a terceros. No se permite el envío por menores de 14 años.</p>
+    <h2>3. Reportes de la comunidad (enviados desde la app)</h2>
+    <p>Cuando alguien envía un reporte desde la app Android, este se guarda en Supabase (región São Paulo, Brasil) y se publica en el mapa de la app y de este sitio. Datos publicados: título, descripción, forma, fecha y hora observada, lugar o ciudad (texto opcional), apodo (opcional; si se deja vacío se muestra «Anónimo»), coordenadas (redondeadas a ~1 km salvo que el autor marque «ubicación exacta») y foto opcional. La app envía además datos técnicos no públicos para evitar abuso (un identificador aleatorio por instalación y un hash SHA-256 de la IP), que este sitio no muestra.</p>
+    <p>Base legal: consentimiento del autor del envío e interés legítimo en prevenir abuso. Los reportes son públicos, sin verificar, y no se usan para publicidad ni se venden.</p>
 
-    <h2>4. Conservación y derechos</h2>
-    <p>Los envíos publicados se conservan hasta que solicites su eliminación o sean retirados por moderación. Puedes pedir acceso, rectificación o supresión escribiendo a <a href="mailto:magiacaoticapractica@gmail.com">magiacaoticapractica@gmail.com</a> indicando el enlace o identificador de tu reporte. También puedes eliminar los datos de idioma e identificador borrando los datos del sitio en tu navegador.</p>
+    <h2>4. Conservación, derechos y supresión</h2>
+    <p>Los reportes se conservan hasta que su autor solicite su eliminación o sean retirados por moderación. Para solicitar acceso, rectificación o supresión escribe a <a href="mailto:magiacaoticapractica@gmail.com">magiacaoticapractica@gmail.com</a> indicando el enlace o identificador del reporte. Para borrar tu preferencia de idioma, elimina los datos del sitio en tu navegador. No se permite el envío por menores de 14 años.</p>
 
-    <h2>5. Fotos y privacidad</h2>
-    <p>Antes de subir una foto, el sitio la redimensiona (máx. 1600 px) y la vuelve a codificar como JPEG, lo que elimina el EXIF y la geolocalización incrustada. Aun así, una foto puede mostrar rasgos identificables (una casa, una matrícula, una cara): no los incluyas. Los reportes son públicos y pueden ser copiados por terceros.</p>
+    <h2>5. Fotos</h2>
+    <p>La app redimensiona la foto (máx. 1600 px) y la recodifica como JPEG antes de subirla, lo que elimina el EXIF y la geolocalización incrustada. Aun así, una foto puede mostrar rasgos identificables (una casa, una matrícula, una cara) y los reportes publicados pueden ser copiados por terceros: no incluyas datos personales.</p>
 
-    <h2>6. Terceros y atribución</h2>
-    <p>Mapa: teselas de Esri (World Dark Gray). Librerías del sitio servidas por unpkg (Leaflet, Leaflet.markercluster). Alojamiento: GitHub Pages. Base de datos y fotos: Supabase. El archivo histórico contiene datos factuales de NUFORC (vía The UAP Atlas), GEIPAN/CNES, UFOSINT, God's Eye // UAP, uap.fun, ufojapan.xyz, ufo-com.net y ufocn.org, con su atribución visible. Los reportes del archivo están sin verificar y su presencia no confirma ningún objeto.</p>
+    <h2>6. Archivo histórico y atribución</h2>
+    <p>El archivo contiene datos factuales (fecha, lugar, coordenadas de ciudad/región, forma) de NUFORC vía The UAP Atlas, GEIPAN/CNES, UFOSINT, God's Eye // UAP, uap.fun, ufocn.org, ufojapan.xyz y ufo-com.net, con su atribución visible. Son reportes sin verificar y su presencia no confirma ningún objeto.</p>
 
     <h2>7. App Android</h2>
-    <p>La app UFO Toolkit guarda tu diario y tus medios en el dispositivo. Su política se publica en <a href="https://github.com/Cha0smagick/ufo-toolkit-app">el repositorio de la app</a>. La app solo se comunica con este servicio si decides enviar un reporte al mapa público.</p>
+    <p>La app UFO Toolkit guarda tu diario y tus medios en el dispositivo; solo se comunica con este servicio si decides enviar un reporte al mapa público. Su política completa está en <a href="https://github.com/Cha0smagick/ufo-toolkit-app/blob/main/PRIVACY.md">el repositorio de la app</a>.</p>
 
     <hr id="english">
 
     <h1>Privacy (English)</h1>
-    <div class="box"><strong>Summary:</strong> this site has no accounts, ads or analytics. Only what you submit to the community map is published, anonymously. Locations are rounded to ~1 km by default and photos are re-encoded to strip EXIF/GPS metadata before upload.</div>
+    <div class="box"><strong>Summary:</strong> this site is read-only. It has no accounts, ads or analytics, and no reports are submitted here: community reports are sent only from the Android app UFO Toolkit, anonymously. Locations are rounded to ~1 km by default and photos are re-encoded on the phone to strip EXIF/GPS metadata before upload.</div>
     <h2>1. Controller</h2>
     <p>UFO Toolkit is an independent project by Cha0smagick Labs — contact <a href="mailto:magiacaoticapractica@gmail.com">magiacaoticapractica@gmail.com</a>. Not affiliated with NOAA, CNES/GEIPAN, AARO, NUFORC or any government agency.</p>
-    <h2>2. Data</h2>
+    <h2>2. Data handled by this site</h2>
     <ul>
-      <li><strong>Public submission data:</strong> title, description, shape, observed date/time, optional place text, optional nickname (shown as “Anonymous” when empty), coordinates (rounded to ~1 km unless the author selects exact location) and optional photo.</li>
-      <li><strong>Anti-abuse data (not public):</strong> a random per-browser id kept in <code>localStorage</code> (rate limit: 3/hour and 8/day per device) and a SHA-256 hash of your IP address for network-level rate limiting.</li>
-      <li><strong>Browsing:</strong> static site (GitHub Pages), no own cookies, no analytics. Language preference is kept in <code>localStorage</code>.</li>
+      <li><strong>This site has no forms and collects no personal data.</strong> It only shows the historical archive (bundled in the page) and public community reports submitted from the app.</li>
+      <li><strong>Language preference:</strong> stored in your browser's <code>localStorage</code> (ES/EN/PT). No own cookies, no analytics.</li>
+      <li><strong>Third-party services when loading the page:</strong> map tiles are requested from Esri, which receives the viewed map area and your IP address. The site is static and hosted on GitHub Pages, which logs standard web-server requests.</li>
     </ul>
-    <p>Submissions are stored in Supabase (São Paulo region, Brazil) and published data is publicly visible on this map and in the UFO Toolkit app.</p>
-    <h2>3. Purpose and legal basis</h2>
-    <p>Publishing and moderating unverified sighting reports on an open worldwide map. Legal basis: your consent when submitting, and legitimate interest against spam/abuse for the technical anti-abuse data. No advertising, no selling of data. Not for children under 14.</p>
-    <h2>4. Retention and rights</h2>
-    <p>Published submissions stay until you request erasure or moderation removes them. Email <a href="mailto:magiacaoticapractica@gmail.com">magiacaoticapractica@gmail.com</a> with the report link or id to request access, rectification or erasure. Clear site data in your browser to remove the language and device id.</p>
+    <h2>3. Community reports (sent from the app)</h2>
+    <p>When someone submits a report from the Android app, it is stored in Supabase (São Paulo region, Brazil) and published on the app's map and on this site. Published fields: title, description, shape, observed date/time, optional place text, optional nickname (shown as “Anonymous” when empty), coordinates (rounded to ~1 km unless the author selects exact location) and optional photo. The app also sends non-public technical data for anti-abuse (a random per-install id and a SHA-256 hash of the IP), which this site never shows.</p>
+    <p>Legal basis: the submitter's consent and legitimate interest in abuse prevention. Reports are public, unverified, and are not used for advertising or sold.</p>
+    <h2>4. Retention, rights and erasure</h2>
+    <p>Reports are kept until their author requests erasure or moderation removes them. To request access, rectification or erasure email <a href="mailto:magiacaoticapractica@gmail.com">magiacaoticapractica@gmail.com</a> with the report link or id. Clear site data in your browser to remove the language preference. Submissions by children under 14 are not allowed.</p>
     <h2>5. Photos</h2>
-    <p>Photos are resized (max 1600 px) and re-encoded as JPEG before upload, which drops EXIF and embedded geolocation. Do not upload identifiable features (faces, plates, addresses). Published reports can be copied by third parties.</p>
-    <h2>6. Third parties</h2>
-    <p>Map tiles: Esri (World Dark Gray). Libraries: unpkg (Leaflet, Leaflet.markercluster). Hosting: GitHub Pages. Database and photos: Supabase. Archive data: NUFORC via The UAP Atlas, GEIPAN/CNES, UFOSINT, God's Eye // UAP, uap.fun, ufojapan.xyz, ufo-com.net, ufocn.org — attributed on the map. Archive reports are unverified.</p>
+    <p>The app resizes photos (max 1600 px) and re-encodes them as JPEG before upload, dropping EXIF and embedded geolocation. Photos may still show identifiable features (a house, a plate, a face), and published reports can be copied by third parties: never include personal data.</p>
+    <h2>6. Historical archive and attribution</h2>
+    <p>The archive contains factual fields (date, place, city/region coordinates, shape) from NUFORC via The UAP Atlas, GEIPAN/CNES, UFOSINT, God's Eye // UAP, uap.fun, ufocn.org, ufojapan.xyz and ufo-com.net, attributed on the page. These are unverified reports; their presence confirms no object.</p>
+    <h2>7. Android app</h2>
+    <p>The UFO Toolkit app keeps your diary and media on the device; it only talks to this service if you choose to submit a report to the public map. Its full policy is in <a href="https://github.com/Cha0smagick/ufo-toolkit-app/blob/main/PRIVACY.md">the app repository</a>.</p>
   </article>
 
   <footer class="footer">

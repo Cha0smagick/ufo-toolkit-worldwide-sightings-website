@@ -26,7 +26,7 @@
   var I18N = {
     es: {
       nav_map: 'Mapa', nav_community: 'Comunidad', nav_archive: 'Archivo', nav_app: 'App Android',
-      cta_report: 'Reportar avistamiento',
+      cta_report: 'Reportar avistamiento', cta_get_app: 'Conseguir la app', community_app_note: 'Los reportes de la comunidad se envían solo desde la app Android. Aquí puedes verlos en el mapa.',
       hero_eyebrow: 'MAPA MUNDIAL · COMUNIDAD ABIERTA',
       hero_title: 'Cada avistamiento cuenta. El tuyo también.',
       hero_lead: 'Explora reportes históricos de todos los continentes y los enviados por la comunidad, con foto y ubicación aproximada. Sin cuentas, sin anuncios.',
@@ -34,12 +34,12 @@
       layer_archive: 'Archivo histórico', layer_community: 'Comunidad',
       f_search: 'Buscar por país, región o forma', f_search_ph: 'Brasil, Argentina, Rusia…', f_country: 'País', f_shape: 'Forma',
       f_source: 'Fuente', f_decade: 'Década', f_all: 'Todos', f_clear: 'Limpiar filtros',
-      community_intro: 'Reportes enviados desde la app y esta web. Se publican al instante y sin verificar.',
+      community_intro: 'Reportes enviados desde la app UFO Toolkit. Se publican al instante y sin verificar.',
       legend_community: 'Comunidad (en vivo)', legend_archive: 'Archivo histórico',
       info_archive_title: 'Un archivo mundial abierto',
       info_archive_text: 'El archivo reúne reportes públicos de NUFORC (vía The UAP Atlas), GEIPAN/CNES, UFOSINT, God\'s Eye // UAP, uap.fun, ufojapan.xyz, ufo-com.net y ufocn.org, de más de 180 países. Son reportes sin verificar: su presencia no confirma ningún objeto. Las ubicaciones históricas son de ciudad o región; nunca señalamos domicilios.',
       info_community_title: 'Comunidad anónima, sin cuentas',
-      info_community_text: 'Cualquiera puede enviar lo que vio, con foto o sin ella. Por defecto la ubicación se redondea a ~1 km; el autor puede elegir publicar el punto exacto. Las fotos se re-codifican para borrar sus metadatos EXIF/GPS. Hay límites anti-spam por dispositivo y por red.',
+      info_community_text: 'Desde la app Android, cualquiera puede enviar lo que vio, con foto o sin ella. Este sitio es solo de consulta: aquí no se envían reportes. Por defecto la ubicación se redondea a ~1 km; el autor puede elegir publicar el punto exacto. Las fotos se re-codifican para borrar sus metadatos EXIF/GPS. Hay límites anti-spam por dispositivo y por red.',
       rule_1: 'Sin datos personales: no incluyas caras, direcciones ni placas.',
       rule_2: 'Cuenta lo que viste con tus palabras; la duda también vale.',
       rule_3: 'El mapa publica reportes sin verificar; no prueba nada por sí solo.',
@@ -87,7 +87,7 @@
     },
     en: {
       nav_map: 'Map', nav_community: 'Community', nav_archive: 'Archive', nav_app: 'Android app',
-      cta_report: 'Report sighting',
+      cta_report: 'Report sighting', cta_get_app: 'Get the app', community_app_note: 'Community reports are submitted only from the Android app. You can view them on this map.',
       hero_eyebrow: 'WORLDWIDE MAP · OPEN COMMUNITY',
       hero_title: 'Every sighting counts. Yours too.',
       hero_lead: 'Explore historical reports from every continent plus community submissions, with photos and approximate locations. No accounts, no ads.',
@@ -95,12 +95,12 @@
       layer_archive: 'Historical archive', layer_community: 'Community',
       f_search: 'Search by country, region or shape', f_search_ph: 'Brazil, Argentina, Russia…', f_country: 'Country', f_shape: 'Shape',
       f_source: 'Source', f_decade: 'Decade', f_all: 'All', f_clear: 'Clear filters',
-      community_intro: 'Reports sent from the app and this site. Published instantly and unverified.',
+      community_intro: 'Reports sent from the UFO Toolkit app. Published instantly and unverified.',
       legend_community: 'Community (live)', legend_archive: 'Historical archive',
       info_archive_title: 'An open worldwide archive',
       info_archive_text: 'The archive gathers public reports from NUFORC (via The UAP Atlas), GEIPAN/CNES, UFOSINT, God\'s Eye // UAP, uap.fun, ufojapan.xyz, ufo-com.net and ufocn.org, from more than 180 countries. These are unverified reports: their presence confirms no object. Historical locations are city or region level; we never point at homes.',
       info_community_title: 'Anonymous community, no accounts',
-      info_community_text: 'Anyone can submit what they saw, with or without a photo. By default the location is rounded to ~1 km; the author may choose to publish the exact point. Photos are re-encoded to strip EXIF/GPS metadata. Anti-spam limits apply per device and per network.',
+      info_community_text: 'From the Android app, anyone can submit what they saw, with or without a photo. This site is read-only: no reports are submitted here. By default the location is rounded to ~1 km; the author may choose to publish the exact point. Photos are re-encoded to strip EXIF/GPS metadata. Anti-spam limits apply per device and per network.',
       rule_1: 'No personal data: never include faces, addresses or license plates.',
       rule_2: 'Tell what you saw in your own words; doubt is welcome too.',
       rule_3: 'The map publishes unverified reports; it proves nothing by itself.',
@@ -148,7 +148,7 @@
     },
     pt: {
       nav_map: 'Mapa', nav_community: 'Comunidade', nav_archive: 'Arquivo', nav_app: 'App Android',
-      cta_report: 'Relatar avistamento',
+      cta_report: 'Relatar avistamento', cta_get_app: 'Baixar o app', community_app_note: 'Os relatos da comunidade são enviados somente pelo app Android. Aqui você pode vê-los no mapa.',
       hero_eyebrow: 'MAPA MUNDIAL · COMUNIDADE ABERTA',
       hero_title: 'Cada avistamento conta. O seu também.',
       hero_lead: 'Explore relatos históricos de todos os continentes e os enviados pela comunidade, com foto e localização aproximada. Sem contas, sem anúncios.',
@@ -156,12 +156,12 @@
       layer_archive: 'Arquivo histórico', layer_community: 'Comunidade',
       f_search: 'Buscar por país, região ou forma', f_search_ph: 'Brasil, Argentina, Rússia…', f_country: 'País', f_shape: 'Forma',
       f_source: 'Fonte', f_decade: 'Década', f_all: 'Todos', f_clear: 'Limpar filtros',
-      community_intro: 'Relatos enviados pelo app e por este site. Publicados na hora e sem verificação.',
+      community_intro: 'Relatos enviados pelo app UFO Toolkit. Publicados na hora e sem verificação.',
       legend_community: 'Comunidade (ao vivo)', legend_archive: 'Arquivo histórico',
       info_archive_title: 'Um arquivo mundial aberto',
       info_archive_text: 'O arquivo reúne relatos públicos do NUFORC (via The UAP Atlas), GEIPAN/CNES, UFOSINT, God\'s Eye // UAP, uap.fun, ufojapan.xyz, ufo-com.net e ufocn.org, de mais de 180 países. São relatos sem verificação: sua presença não confirma nenhum objeto. As localizações históricas são de cidade ou região; nunca apontamos residências.',
       info_community_title: 'Comunidade anônima, sem contas',
-      info_community_text: 'Qualquer pessoa pode enviar o que viu, com ou sem foto. Por padrão a localização é arredondada para ~1 km; o autor pode escolher publicar o ponto exato. As fotos são recodificadas para apagar metadados EXIF/GPS. Há limites anti-spam por dispositivo e por rede.',
+      info_community_text: 'Pelo app Android, qualquer pessoa pode enviar o que viu, com ou sem foto. Este site é somente de consulta: aqui não se enviam relatos. Por padrão a localização é arredondada para ~1 km; o autor pode escolher publicar o ponto exato. As fotos são recodificadas para apagar metadados EXIF/GPS. Há limites anti-spam por dispositivo e por rede.',
       rule_1: 'Sem dados pessoais: não inclua rostos, endereços ou placas.',
       rule_2: 'Conte o que viu com suas palavras; a dúvida também vale.',
       rule_3: 'O mapa publica relatos sem verificação; não prova nada por si só.',
@@ -235,8 +235,6 @@
   var communityState = 'idle'; // idle | loading | ok | error
   var detailEl = null;
   var layer = 'archive';
-  var submitState = { lat: null, lng: null, shape: 'unknown', photoBlob: null, photoPreviewUrl: null };
-  var pickMode = false;
   var lastArchiveStats = { shown: 0, total: 0, filtered: false };
   var displayNames = null;
 
@@ -293,7 +291,6 @@
     rebuildShapeChips();
     renderArchive();
     renderCommunity();
-    updateLocNote();
     if (detailEl) closeDetail();
   }
 
@@ -334,15 +331,6 @@
     map.addLayer(archiveLayer);
     map.addLayer(communityLayer);
 
-    map.on('click', function (e) {
-      if (!pickMode) return;
-      pickMode = false;
-      submitState.lat = e.latlng.lat; submitState.lng = e.latlng.lng;
-      updateLocNote();
-      showMapMsg('');
-      var dlg = $('#submit-dialog');
-      if (dlg && !dlg.open) dlg.showModal();
-    });
     window.addEventListener('resize', function () { if (map) map.invalidateSize(); });
   }
 
@@ -627,8 +615,7 @@
     var shareBtn = document.createElement('button'); shareBtn.type = 'button'; shareBtn.className = 'btn ghost'; shareBtn.textContent = t('share');
     shareBtn.addEventListener('click', function () { shareCommunity(item, shareBtn); });
     actions.appendChild(shareBtn);
-    var again = document.createElement('button'); again.type = 'button'; again.className = 'btn ghost'; again.textContent = t('report_this');
-    again.addEventListener('click', function () { openSubmitDialog(); });
+    var again = document.createElement('a'); again.className = 'btn ghost'; again.href = APP_REPO; again.target = '_blank'; again.rel = 'noopener'; again.textContent = t('cta_get_app');
     actions.appendChild(again);
     body.appendChild(actions);
     if (map) map.panTo([item.latitude, item.longitude]);
@@ -646,215 +633,6 @@
     }
   }
 
-  // ---------------------------------------------------------------- submit form
-  function openSubmitDialog() {
-    var dlg = $('#submit-dialog');
-    var err = $('#form-error'); if (err) { err.hidden = true; err.textContent = ''; }
-    var ok = $('#form-success'); if (ok) { ok.hidden = true; ok.textContent = ''; }
-    if (!submitState.dateSet) {
-      var now = new Date();
-      $('#f-date').value = now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate());
-      $('#f-time').value = pad2(now.getHours()) + ':' + pad2(now.getMinutes());
-      submitState.dateSet = true;
-    }
-    updateLocNote();
-    if (dlg && !dlg.open) dlg.showModal();
-  }
-  function closeSubmitDialog() { var dlg = $('#submit-dialog'); if (dlg && dlg.open) dlg.close(); }
-
-  function rebuildShapeChips() {
-    var box = $('#shape-chips');
-    if (!box) return;
-    box.innerHTML = '';
-    SHAPES.forEach(function (s) {
-      var b = document.createElement('button');
-      b.type = 'button'; b.className = 'chip'; b.textContent = shapeLabel(s);
-      b.setAttribute('aria-pressed', submitState.shape === s ? 'true' : 'false');
-      b.addEventListener('click', function () {
-        submitState.shape = s;
-        $all('.chip', box).forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
-        b.setAttribute('aria-pressed', 'true');
-      });
-      box.appendChild(b);
-    });
-  }
-
-  function updateLocNote() {
-    var note = $('#loc-note');
-    if (!note) return;
-    if (submitState.lat == null) {
-      note.textContent = pickMode ? t('loc_picking') : t('loc_none');
-      return;
-    }
-    var exact = $('#f-exact') && $('#f-exact').checked;
-    var lat = exact ? submitState.lat : Math.round(submitState.lat * 100) / 100;
-    var lng = exact ? submitState.lng : Math.round(submitState.lng * 100) / 100;
-    note.textContent = t('loc_set', { lat: lat.toFixed(4), lng: lng.toFixed(4) }) + ' · ' + (exact ? t('loc_exact_note') : t('loc_approx_note'));
-  }
-
-  function useMyLocation() {
-    if (!navigator.geolocation) { showFormError(t('err_loc')); return; }
-    var note = $('#loc-note'); if (note) note.textContent = '…';
-    navigator.geolocation.getCurrentPosition(function (pos) {
-      submitState.lat = pos.coords.latitude; submitState.lng = pos.coords.longitude;
-      updateLocNote();
-    }, function () { note.textContent = t('loc_none'); showFormError(t('err_loc')); }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
-  }
-
-  function pickOnMap() {
-    pickMode = true;
-    closeSubmitDialog();
-    updateLocNote();
-    showMapMsg(t('loc_picking'));
-    var m = $('#map'); if (m && m.scrollIntoView) m.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
-
-  function preparePhoto(file) {
-    return new Promise(function (resolve, reject) {
-      if (!file) return reject(new Error('empty'));
-      if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return reject(new Error('type'));
-      var url = URL.createObjectURL(file);
-      var img = new Image();
-      img.onload = function () {
-        try {
-          var scale = Math.min(1, 1600 / Math.max(img.width, img.height));
-          var w = Math.max(1, Math.round(img.width * scale)), h = Math.max(1, Math.round(img.height * scale));
-          var c = document.createElement('canvas'); c.width = w; c.height = h;
-          c.getContext('2d').drawImage(img, 0, 0, w, h);
-          c.toBlob(function (blob) {
-            URL.revokeObjectURL(url);
-            if (!blob) return reject(new Error('encode'));
-            var q = 0.84;
-            function shrink(b) {
-              if (b.size <= PHOTO_MAX_BYTES || q <= 0.45) {
-                if (b.size > PHOTO_MAX_BYTES) reject(new Error('big')); else resolve(b);
-                return;
-              }
-              q -= 0.1;
-              c.toBlob(function (b2) { shrink(b2 || b); }, 'image/jpeg', q);
-            }
-            shrink(blob);
-          }, 'image/jpeg', 0.84);
-        } catch (e) { reject(e); }
-      };
-      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('decode')); };
-      img.src = url;
-    });
-  }
-
-  function showFormError(msg) {
-    var el = $('#form-error'); if (!el) return;
-    el.textContent = msg; el.hidden = false;
-    var ok = $('#form-success'); if (ok) ok.hidden = true;
-  }
-
-  function deviceId() {
-    try {
-      var id = localStorage.getItem('ufo_device_id');
-      if (!id || !/^[A-Za-z0-9_-]{8,64}$/.test(id)) {
-        id = (crypto.randomUUID ? crypto.randomUUID().replace(/-/g, '') : String(Math.random()).slice(2) + Date.now().toString(36)).slice(0, 24);
-        localStorage.setItem('ufo_device_id', id);
-      }
-      return id;
-    } catch (e) { return 'web' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
-  }
-
-  function sendReport(ev) {
-    if (ev) ev.preventDefault();
-    var title = ($('#f-title').value || '').trim();
-    var desc = ($('#f-desc').value || '').trim();
-    if (title.length < 3 || title.length > 90) return showFormError(t('err_title'));
-    if (desc.length < 10 || desc.length > 800) return showFormError(t('err_desc'));
-    if (submitState.lat == null || submitState.lng == null) return showFormError(t('err_loc'));
-
-    var dateStr = $('#f-date').value, timeStr = $('#f-time').value || '00:00';
-    var observed = new Date(dateStr + 'T' + timeStr);
-    if (isNaN(observed.getTime())) observed = new Date();
-    var nowMs = Date.now();
-    if (observed.getTime() > nowMs + 3600 * 1000) return showFormError(t('err_invalid'));
-    observed = new Date(Math.min(observed.getTime(), nowMs));
-
-    var btn = $('#submit-send');
-    btn.disabled = true; btn.textContent = t('form_sending');
-    var errEl = $('#form-error'); errEl.hidden = true;
-
-    var photoBlob = submitState.photoBlob;
-    var photoName = null;
-    var chain = Promise.resolve();
-    if (photoBlob) {
-      if (photoBlob.size > PHOTO_MAX_BYTES) { finishErr(t('err_photo')); return; }
-      photoName = (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) { var r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16); })) + '.jpg';
-      chain = chain.then(function () {
-        return fetch(SUPABASE_URL + '/storage/v1/object/' + BUCKET + '/' + photoName, {
-          method: 'POST',
-          headers: communityHeaders({ 'Content-Type': 'image/jpeg' }),
-          body: photoBlob
-        }).then(function (r) { if (!r.ok) throw new Error('photo'); });
-      });
-    }
-    chain.then(function () {
-      var payload = {
-        device_id: deviceId(),
-        observed_at: observed.toISOString(),
-        display_name: (($('#f-nick').value || '').trim() || null),
-        title: title, description: desc, shape: submitState.shape || 'unknown',
-        witness_count: null, duration_sec: null, country: null,
-        place: (($('#f-place').value || '').trim() || null),
-        latitude: submitState.lat, longitude: submitState.lng,
-        location_precision: $('#f-exact').checked ? 'exact' : 'approx',
-        photo_path: photoName, lang: lang, client_version: 'web-2.0'
-      };
-      return fetch(SUPABASE_URL + '/rest/v1/submissions', {
-        method: 'POST',
-        headers: communityHeaders({ 'Content-Type': 'application/json', Prefer: 'return=minimal' }),
-        body: JSON.stringify(payload)
-      }).then(function (r) {
-        if (!r.ok) return r.text().then(function (txt) { throw new Error(txt || ('HTTP ' + r.status)); });
-      });
-    }).then(function () {
-      finishOk();
-    }).catch(function (e) {
-      if (!navigator.onLine || /Failed to fetch|NetworkError|Load failed/i.test(String(e && e.message))) finishErr(t('err_offline'));
-      else {
-        var msg = String((e && e.message) || '');
-        if (msg.indexOf('RATE_LIMIT') >= 0) finishErr(t('err_rate'));
-        else if (msg.indexOf('INVALID') >= 0 || msg.indexOf('PHOTO') >= 0) finishErr(msg.indexOf('PHOTO') >= 0 ? t('err_photo') : t('err_invalid'));
-        else finishErr(t('err_server'));
-      }
-    });
-
-    function finishErr(msg) {
-      btn.disabled = false; btn.textContent = t('form_send');
-      showFormError(msg);
-    }
-    function finishOk() {
-      btn.disabled = false; btn.textContent = t('form_send');
-      var ok = $('#form-success'); ok.textContent = t('ok_sent'); ok.hidden = false;
-      resetForm(true);
-      loadCommunity();
-      setLayer('community');
-      setTimeout(closeSubmitDialog, 1400);
-    }
-  }
-
-  function resetForm(keepSuccess) {
-    $('#f-title').value = ''; $('#f-desc').value = ''; $('#desc-count').textContent = '0';
-    $('#f-nick').value = ''; $('#f-place').value = '';
-    $('#f-exact').checked = false;
-    if (submitState.photoPreviewUrl) { URL.revokeObjectURL(submitState.photoPreviewUrl); submitState.photoPreviewUrl = null; }
-    submitState.photoBlob = null;
-    var pv = $('#photo-preview'); if (pv) { pv.hidden = true; pv.removeAttribute('src'); }
-    $('#f-photo').value = '';
-    submitState.shape = 'unknown';
-    rebuildShapeChips();
-    submitState.lat = null; submitState.lng = null; pickMode = false;
-    var now = new Date();
-    $('#f-date').value = now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate());
-    $('#f-time').value = pad2(now.getHours()) + ':' + pad2(now.getMinutes());
-    updateLocNote();
-    if (!keepSuccess) { var err = $('#form-error'); if (err) err.hidden = true; }
-  }
-
   // ---------------------------------------------------------------- boot
   function bind() {
     $all('[data-setlang]').forEach(function (b) {
@@ -870,28 +648,7 @@
     if (clear) clear.addEventListener('click', function () {
       $('#q').value = ''; ['country', 'shape', 'source', 'decade'].forEach(function (id) { $('#' + id).value = ''; });
       renderArchive();
-    });
-    var dlg = $('#submit-dialog');
-    ['open-submit', 'open-submit-2'].forEach(function (id) { var b = $('#' + id); if (b) b.addEventListener('click', openSubmitDialog); });
-    ['submit-close', 'submit-cancel'].forEach(function (id) { var b = $('#' + id); if (b) b.addEventListener('click', closeSubmitDialog); });
-    var useLoc = $('#use-location'); if (useLoc) useLoc.addEventListener('click', useMyLocation);
-    var pick = $('#pick-on-map'); if (pick) pick.addEventListener('click', pickOnMap);
-    var exact = $('#f-exact'); if (exact) exact.addEventListener('change', updateLocNote);
-    var desc = $('#f-desc'); if (desc) desc.addEventListener('input', function () { $('#desc-count').textContent = String(desc.value.length); });
-    var photo = $('#f-photo');
-    if (photo) photo.addEventListener('change', function () {
-      var file = photo.files && photo.files[0];
-      if (!file) return;
-      preparePhoto(file).then(function (blob) {
-        if (submitState.photoPreviewUrl) URL.revokeObjectURL(submitState.photoPreviewUrl);
-        submitState.photoBlob = blob;
-        submitState.photoPreviewUrl = URL.createObjectURL(blob);
-        var pv = $('#photo-preview'); pv.src = submitState.photoPreviewUrl; pv.hidden = false;
-      }).catch(function (e) { showFormError(String(e && e.message) === 'big' ? t('err_photo') : t('err_photo')); });
-    });
-    var form = $('#submit-form'); if (form) form.addEventListener('submit', sendReport);
-    var dclose = $('#detail-close'); if (dclose) dclose.addEventListener('click', closeDetail);
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && dlg && dlg.open) closeSubmitDialog(); });
+    });    var dclose = $('#detail-close'); if (dclose) dclose.addEventListener('click', closeDetail);
   }
 
   function resolveInitialLang() {

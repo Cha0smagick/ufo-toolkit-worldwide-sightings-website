@@ -16,14 +16,14 @@
   <link rel="alternate" hreflang="es" href="https://cha0smagick.github.io/ufo-toolkit-worldwide-sightings-website/">
   <link rel="alternate" hreflang="en" href="https://cha0smagick.github.io/ufo-toolkit-worldwide-sightings-website/?lang=en">
   <link rel="alternate" hreflang="pt" href="https://cha0smagick.github.io/ufo-toolkit-worldwide-sightings-website/?lang=pt">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
-  <link rel="stylesheet" href="css/style.css">
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
-  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" defer></script>
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="vendor/MarkerCluster.css">
+  <link rel="stylesheet" href="vendor/MarkerCluster.Default.css">
+  <link rel="stylesheet" href="css/style.css?v=20261228">
+  <script src="vendor/leaflet.js" defer></script>
+  <script src="vendor/leaflet.markercluster.js" defer></script>
   <script src="data/sightings.js?v=20261227" defer></script>
-  <script src="js/app.js?v=20261227" defer></script>
+  <script src="js/app.js?v=20261228" defer></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebApplication","name":"UFO Toolkit — Worldwide Sightings","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Mapa mundial de avistamientos OVNI/UAP con archivo histórico y reportes anónimos de la comunidad."}
   </script>
@@ -48,7 +48,7 @@
         <button type="button" data-setlang="en">EN</button>
         <button type="button" data-setlang="pt">PT</button>
       </div>
-      <button type="button" class="btn primary" id="open-submit" data-i18n="cta_report">Reportar avistamiento</button>
+      <a class="btn primary" href="https://github.com/Cha0smagick/ufo-toolkit-app" target="_blank" rel="noopener" data-i18n="cta_get_app">Conseguir la app</a>
     </div>
   </header>
 
@@ -103,8 +103,9 @@
         </div>
 
         <div id="community-panel" hidden>
-          <p class="muted" data-i18n="community_intro">Reportes enviados desde la app y esta web. Se publican al instante y sin verificar.</p>
-          <button type="button" class="btn primary block" id="open-submit-2" data-i18n="cta_report">Reportar avistamiento</button>
+          <p class="muted" data-i18n="community_intro">Reportes enviados desde la app UFO Toolkit. Se publican al instante y sin verificar.</p>
+          <p class="muted" data-i18n="community_app_note">Los reportes de la comunidad se envían solo desde la app Android. Aquí puedes verlos en el mapa.</p>
+          <a class="btn primary block" href="https://github.com/Cha0smagick/ufo-toolkit-app" target="_blank" rel="noopener" data-i18n="cta_get_app">Conseguir la app</a>
           <div id="community-list" class="cards" aria-live="polite"></div>
         </div>
       </aside>
@@ -163,76 +164,6 @@
     <p><strong>UFO Toolkit</strong> · <a href="privacy.html" data-i18n="privacy_link">Privacidad</a> · <a href="https://github.com/Cha0smagick/ufo-toolkit-app" target="_blank" rel="noopener">GitHub</a></p>
     <p class="muted" data-i18n="footer_note">Proyecto independiente. Sin relación con NOAA, CNES/GEIPAN, AARO ni ninguna agencia. Datos con atribución a sus fuentes.</p>
   </footer>
-
-  <!-- Submit dialog -->
-  <dialog id="submit-dialog" aria-labelledby="submit-title">
-    <form id="submit-form" novalidate>
-      <div class="dialog-head">
-        <h2 id="submit-title" data-i18n="form_title">Reportar al mapa público</h2>
-        <button type="button" class="icon-btn" id="submit-close" aria-label="Cerrar">✕</button>
-      </div>
-      <p class="muted" data-i18n="form_intro">Aparece en el mapa y en la lista comunitaria. No necesitas cuenta.</p>
-
-      <div class="field">
-        <label for="f-title" data-i18n="form_what">¿Qué viste? *</label>
-        <input id="f-title" name="title" maxlength="90" required placeholder="Luz blanca fija, sin sonido…" data-i18n-ph="form_what_ph">
-      </div>
-      <div class="field">
-        <label for="f-desc" data-i18n="form_desc">Descripción *</label>
-        <textarea id="f-desc" name="description" maxlength="800" rows="3" required placeholder="Hora, duración, movimiento, brillo, dirección…" data-i18n-ph="form_desc_ph"></textarea>
-        <small class="counter"><span id="desc-count">0</span>/800</small>
-      </div>
-      <fieldset class="field">
-        <legend data-i18n="form_shape">Forma</legend>
-        <div class="chips" id="shape-chips"></div>
-      </fieldset>
-      <div class="grid2">
-        <div class="field">
-          <label for="f-date" data-i18n="form_date">Fecha</label>
-          <input id="f-date" name="date" type="date">
-        </div>
-        <div class="field">
-          <label for="f-time" data-i18n="form_time">Hora</label>
-          <input id="f-time" name="time" type="time">
-        </div>
-      </div>
-      <div class="field">
-        <label data-i18n="form_where">Ubicación *</label>
-        <div class="loc-row">
-          <button type="button" class="btn ghost" id="use-location" data-i18n="form_use_loc">Usar mi ubicación</button>
-          <button type="button" class="btn ghost" id="pick-on-map" data-i18n="form_pick_map">Elegir en el mapa</button>
-        </div>
-        <p class="note" id="loc-note" role="status"></p>
-        <label class="switch">
-          <input type="checkbox" id="f-exact">
-          <span data-i18n="form_exact">Publicar ubicación exacta (por defecto se redondea a ~1 km)</span>
-        </label>
-      </div>
-      <div class="field">
-        <label for="f-photo" data-i18n="form_photo">Foto (opcional)</label>
-        <input id="f-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp">
-        <img id="photo-preview" alt="" hidden>
-        <p class="note" data-i18n="form_photo_note">Se redimensiona y se borran los metadatos EXIF/GPS.</p>
-      </div>
-      <div class="grid2">
-        <div class="field">
-          <label for="f-nick" data-i18n="form_nick">Apodo (opcional)</label>
-          <input id="f-nick" name="nickname" maxlength="24" placeholder="Anónimo" data-i18n-ph="form_nick_ph">
-        </div>
-        <div class="field">
-          <label for="f-place" data-i18n="form_place">Lugar o ciudad (opcional)</label>
-          <input id="f-place" name="place" maxlength="80" placeholder="Cali, Colombia">
-        </div>
-      </div>
-      <p class="note" data-i18n="form_rules">Sin datos personales: nunca caras, direcciones ni placas. Los reportes son públicos y sin verificar.</p>
-      <p class="error" id="form-error" role="alert" hidden></p>
-      <p class="success" id="form-success" role="status" hidden></p>
-      <div class="dialog-actions">
-        <button type="button" class="btn ghost" id="submit-cancel" data-i18n="form_cancel">Cancelar</button>
-        <button type="submit" class="btn primary" id="submit-send" data-i18n="form_send">Publicar reporte</button>
-      </div>
-    </form>
-  </dialog>
 
   <noscript><p class="noscript">UFO Toolkit necesita JavaScript para mostrar el mapa y enviar reportes.</p></noscript>
 </body>
