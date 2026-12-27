@@ -358,7 +358,7 @@
     DATA = window.UFO_DATA || null;
     if (!DATA) return;
     $('#stat-archive').textContent = fmt(DATA.total);
-    $('#stat-countries').textContent = fmt(DATA.countries.length);
+    $('#stat-countries').textContent = fmt(DATA.countries.filter(function (c) { return !!c; }).length);
     // source chips in info section
     var box = $('#source-chips');
     if (box) {
