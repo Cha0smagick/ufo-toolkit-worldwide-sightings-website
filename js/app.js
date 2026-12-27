@@ -288,7 +288,6 @@
     try { localStorage.setItem('ufo_lang', lang); } catch (e) { /* ignore */ }
     displayNames = null;
     rebuildFilters();
-    rebuildShapeChips();
     renderArchive();
     renderCommunity();
     if (detailEl) closeDetail();
