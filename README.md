@@ -22,7 +22,7 @@ Mapa mundial de avistamientos OVNI/UAP: archivo histórico offline (más de 180 
 | Datos del archivo | `data/sightings.js` (`window.UFO_DATA`) | Generado por `ufo-toolkit-app/tools/export_website_data.py` desde `world_sightings.bin` |
 | Backend comunidad | Supabase (project `ufo-toolkit`, `sa-east-1`) | Tabla `submissions`, vista pública `public_submissions`, bucket `submission-photos`; esquema en `ufo-toolkit-app/supabase/schema.sql` |
 | Clave en cliente | `sb_publishable_…` | Pública por diseño; la seguridad la ponen RLS + grants + triggers (rate limit por dispositivo/IP, redondeo de coordenadas, límites de tamaño/MIME, guardia de subida) |
-| Mapa | Leaflet 1.9.4 + Leaflet.markercluster (unpkg) + teselas oscuras CARTO/OSM | |
+| Mapa | Leaflet 1.9.4 + Leaflet.markercluster (unpkg) + teselas oscuras de Esri (World Dark Gray + Reference) | |
 
 ### Endpoints usados
 
@@ -44,7 +44,7 @@ El archivo contiene solo campos factuales (fecha, lugar, coordenadas, forma, res
 - **ufocn.org** — archivo de casos de China (campos factuales: provincia/ciudad/fecha/forma).
 - **UFO.JAPAN** (<https://ufojapan.xyz>) — reportes por prefectura (fecha/lugar/texto).
 - **Ufo-kom.net** (<https://www.ufo-com.net/observes/>) — observaciones de Bielorrusia/CIS.
-- Teselas: © OpenStreetMap contributors, © CARTO.
+- Teselas: © Esri — Esri, DeLorme, NAVTEQ.
 
 Los reportes son **sin verificar**; su presencia no confirma ningún objeto. Las ubicaciones históricas son de ciudad/región.
 

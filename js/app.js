@@ -305,8 +305,13 @@
     }
     map = L.map('map', { center: [18, -10], zoom: 3, minZoom: 2, worldCopyJump: true, preferCanvas: true, zoomControl: false });
     L.control.zoom({ position: 'topright' }).addTo(map);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-      subdomains: 'abcd', maxZoom: 19, attribution: ''
+    // Esri World Dark Gray (no API key needed) + reference labels overlay
+    var esriAttr = 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ';
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 16, attribution: esriAttr
+    }).addTo(map);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 16, attribution: ''
     }).addTo(map);
 
     archiveLayer = (L.markerClusterGroup && L.markerClusterGroup({
