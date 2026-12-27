@@ -7,7 +7,6 @@
   var SUPABASE_URL = 'https://fdsgyeqarnvxttivprhj.supabase.co';
   var SUPABASE_KEY = 'sb_publishable_92JnDDLEAfKkR57raJ5zAg_z8J9DeQA';
   var BUCKET = 'submission-photos';
-  var APP_REPO = 'https://github.com/Cha0smagick/ufo-toolkit-app';
   var PHOTO_MAX_BYTES = 3 * 1024 * 1024;
   var DEFAULT_ARCHIVE_LIMIT = 20000;
   var FILTERED_ARCHIVE_LIMIT = 45000;
@@ -26,7 +25,7 @@
   var I18N = {
     es: {
       nav_map: 'Mapa', nav_community: 'Comunidad', nav_archive: 'Archivo', nav_app: 'App Android',
-      cta_report: 'Reportar avistamiento', cta_get_app: 'Conseguir la app', community_app_note: 'Los reportes de la comunidad se envían solo desde la app Android. Aquí puedes verlos en el mapa.',
+      cta_report: 'Reportar avistamiento', cta_get_app: 'App Android', community_app_note: 'Los reportes de la comunidad se envían solo desde la app Android. Aquí puedes verlos en el mapa.',
       hero_eyebrow: 'MAPA MUNDIAL · COMUNIDAD ABIERTA',
       hero_title: 'Cada avistamiento cuenta. El tuyo también.',
       hero_lead: 'Explora reportes históricos de todos los continentes y los enviados por la comunidad, con foto y ubicación aproximada. Sin cuentas, sin anuncios.',
@@ -44,8 +43,8 @@
       rule_2: 'Cuenta lo que viste con tus palabras; la duda también vale.',
       rule_3: 'El mapa publica reportes sin verificar; no prueba nada por sí solo.',
       app_title: 'Llévatelo al campo: UFO Toolkit para Android',
-      app_text: 'Base mundial offline, identificación de aviones, satélites, planetas y pases, cámara con rumbo y GPS, diario de evidencia y avistamientos de la comunidad. Pago único de US$3,99. Sin anuncios ni cuentas.',
-      app_cta: 'Ver la app en GitHub', repo_cta: 'Código de esta web', privacy_link: 'Privacidad',
+      app_text: 'Base mundial offline, identificación de aviones, satélites, planetas y pases, cámara con rumbo y GPS, diario de evidencia y avistamientos de la comunidad. Pago único de US$3,99. Sin anuncios ni cuentas. Muy pronto en Google Play.',
+      app_cta: 'Ficha de la app', repo_cta: 'Código de esta web', app_privacy_link: 'Privacidad de la app', privacy_link: 'Privacidad',
       footer_note: 'Proyecto independiente. Sin relación con NOAA, CNES/GEIPAN, AARO ni ninguna agencia. Datos con atribución a sus fuentes.',
       form_title: 'Reportar al mapa público', form_intro: 'Aparece en el mapa y en la lista comunitaria. No necesitas cuenta.',
       form_what: '¿Qué viste? *', form_what_ph: 'Luz blanca fija, sin sonido…',
@@ -87,7 +86,7 @@
     },
     en: {
       nav_map: 'Map', nav_community: 'Community', nav_archive: 'Archive', nav_app: 'Android app',
-      cta_report: 'Report sighting', cta_get_app: 'Get the app', community_app_note: 'Community reports are submitted only from the Android app. You can view them on this map.',
+      cta_report: 'Report sighting', cta_get_app: 'Android app', community_app_note: 'Community reports are submitted only from the Android app. You can view them on this map.',
       hero_eyebrow: 'WORLDWIDE MAP · OPEN COMMUNITY',
       hero_title: 'Every sighting counts. Yours too.',
       hero_lead: 'Explore historical reports from every continent plus community submissions, with photos and approximate locations. No accounts, no ads.',
@@ -105,8 +104,8 @@
       rule_2: 'Tell what you saw in your own words; doubt is welcome too.',
       rule_3: 'The map publishes unverified reports; it proves nothing by itself.',
       app_title: 'Take it to the field: UFO Toolkit for Android',
-      app_text: 'Offline world database, aircraft, satellite, planet and pass identification, camera with bearing and GPS, evidence diary and community sightings. One-time US$3.99 purchase. No ads or accounts.',
-      app_cta: 'View the app on GitHub', repo_cta: 'Website source', privacy_link: 'Privacy',
+      app_text: 'Offline world database, aircraft, satellite, planet and pass identification, camera with bearing and GPS, evidence diary and community sightings. One-time US$3.99 purchase. No ads or accounts. Coming soon to Google Play.',
+      app_cta: 'App page', repo_cta: 'Website source', app_privacy_link: 'App privacy policy', privacy_link: 'Privacy',
       footer_note: 'Independent project. Not affiliated with NOAA, CNES/GEIPAN, AARO or any agency. Data attributed to its sources.',
       form_title: 'Report to the public map', form_intro: 'It appears on the map and the community list. No account needed.',
       form_what: 'What did you see? *', form_what_ph: 'Steady white light, no sound…',
@@ -148,7 +147,7 @@
     },
     pt: {
       nav_map: 'Mapa', nav_community: 'Comunidade', nav_archive: 'Arquivo', nav_app: 'App Android',
-      cta_report: 'Relatar avistamento', cta_get_app: 'Baixar o app', community_app_note: 'Os relatos da comunidade são enviados somente pelo app Android. Aqui você pode vê-los no mapa.',
+      cta_report: 'Relatar avistamento', cta_get_app: 'App Android', community_app_note: 'Os relatos da comunidade são enviados somente pelo app Android. Aqui você pode vê-los no mapa.',
       hero_eyebrow: 'MAPA MUNDIAL · COMUNIDADE ABERTA',
       hero_title: 'Cada avistamento conta. O seu também.',
       hero_lead: 'Explore relatos históricos de todos os continentes e os enviados pela comunidade, com foto e localização aproximada. Sem contas, sem anúncios.',
@@ -166,8 +165,8 @@
       rule_2: 'Conte o que viu com suas palavras; a dúvida também vale.',
       rule_3: 'O mapa publica relatos sem verificação; não prova nada por si só.',
       app_title: 'Leve para o campo: UFO Toolkit para Android',
-      app_text: 'Base mundial offline, identificação de aviões, satélites, planetas e passagens, câmera com rumo e GPS, diário de evidências e avistamentos da comunidade. Pagamento único de US$3,99. Sem anúncios nem contas.',
-      app_cta: 'Ver o app no GitHub', repo_cta: 'Código deste site', privacy_link: 'Privacidade',
+      app_text: 'Base mundial offline, identificação de aviões, satélites, planetas e passagens, câmera com rumo e GPS, diário de evidências e avistamentos da comunidade. Pagamento único de US$3,99. Sem anúncios nem contas. Em breve no Google Play.',
+      app_cta: 'Página do app', repo_cta: 'Código deste site', app_privacy_link: 'Privacidade do app', privacy_link: 'Privacidade',
       footer_note: 'Projeto independente. Sem vínculo com NOAA, CNES/GEIPAN, AARO ou qualquer agência. Dados atribuídos às suas fontes.',
       form_title: 'Relatar ao mapa público', form_intro: 'Aparece no mapa e na lista da comunidade. Não precisa de conta.',
       form_what: 'O que você viu? *', form_what_ph: 'Luz branca fixa, sem som…',
@@ -614,7 +613,7 @@
     var shareBtn = document.createElement('button'); shareBtn.type = 'button'; shareBtn.className = 'btn ghost'; shareBtn.textContent = t('share');
     shareBtn.addEventListener('click', function () { shareCommunity(item, shareBtn); });
     actions.appendChild(shareBtn);
-    var again = document.createElement('a'); again.className = 'btn ghost'; again.href = APP_REPO; again.target = '_blank'; again.rel = 'noopener'; again.textContent = t('cta_get_app');
+    var again = document.createElement('a'); again.className = 'btn ghost'; again.href = '#download'; again.textContent = t('cta_get_app');
     actions.appendChild(again);
     body.appendChild(actions);
     if (map) map.panTo([item.latitude, item.longitude]);

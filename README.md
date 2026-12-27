@@ -2,7 +2,7 @@
 
 Mapa mundial de avistamientos OVNI/UAP: archivo histórico (134.770 casos · 181 países) + **reportes anónimos de la comunidad con fotos**. El sitio es **descriptivo / de solo consulta**: aquí se **miran** los reportes; **enviarlos se hace únicamente desde la app Android**.
 
-- App Android (repo): <https://github.com/Cha0smagick/ufo-toolkit-app>
+- App Android: repositorio **privado** (no enlazado desde la web). Ficha publica: <https://cha0smagicklabs.com/apps/ufo-toolkit.html> - Privacidad de la app: <https://cha0smagicklabs.com/apps/ufo-toolkit-privacy.html>
 - Web en vivo: <https://cha0smagick.github.io/ufo-toolkit-worldwide-sightings-website/>
 - Privacidad: [privacy.html](privacy.html)
 
@@ -18,7 +18,7 @@ Mapa mundial de avistamientos OVNI/UAP: archivo histórico (134.770 casos · 181
 | Pieza | Dónde | Notas |
 |---|---|---|
 | Web estática | GitHub Pages (rama `main`, raíz) | HTML + CSS + JS sin build; Leaflet y markercluster **vendorizados** en `vendor/` (sin CDN en tiempo de ejecución) |
-| Datos del archivo | `data/sightings.js` (`window.UFO_DATA`) | Generado por `ufo-toolkit-app/tools/export_website_data.py` desde `world_sightings.bin` |
+| Datos del archivo | `data/sightings.js` (`window.UFO_DATA`) | Generado por `	ools/export_website_data.py del repo de la app (privado)` desde `world_sightings.bin` |
 | Backend comunidad | Supabase (proyecto `ufo-toolkit`, `sa-east-1`) | Solo el **GET** de la vista pública `public_submissions` y lectura del bucket `submission-photos`; las altas las hace la app Android con la clave publishable y las reglas RLS del repo de la app (`supabase/schema.sql`) |
 | Mapa | Leaflet 1.9.4 + Leaflet.markercluster + teselas Esri World Dark Gray/Reference | Funciona sin API keys |
 
@@ -44,7 +44,7 @@ Los reportes son **sin verificar**; su presencia no confirma ningún objeto. Las
 ## Actualizar el archivo
 
 ```bash
-# en ufo-toolkit-app
+# en el repo de la app (privado)
 python tools/build_world_dataset.py               # descarga fuentes (~760 MB en tools/.cache) y escribe app/src/main/assets/world_sightings.bin
 python tools/export_website_data.py ../ufo-toolkit-website   # regenera data/sightings.js
 ```
