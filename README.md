@@ -46,10 +46,10 @@ Los reportes son **sin verificar**; su presencia no confirma ningún objeto. Las
 ```bash
 # en el repo de la app (privado)
 python tools/build_world_dataset.py               # descarga fuentes (~760 MB en tools/.cache) y escribe app/src/main/assets/world_sightings.bin
-python tools/export_website_data.py ../ufo-toolkit-website   # regenera data/sightings.js
+python tools/export_website_data.py ../ufo-toolkit-website   # regenera data/manifest.json y data/tiles/*.json
 ```
 
-Tras regenerar, sube el `?v=` de `data/sightings.js` en `index.html` para romper caché.
+Tras regenerar, sube el `?v=` de `js/app.js` en `index.html`; las teselas ya llevan `?v=<generated>` del manifiesto.
 
 ## Ejecutar en local
 

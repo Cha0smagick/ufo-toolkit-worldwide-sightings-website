@@ -1,5 +1,5 @@
 /* UFO Toolkit — worldwide sightings map + anonymous community submissions.
-   Static site: Leaflet + compact archive data (window.UFO_DATA) + Supabase REST (publishable key, RLS-protected). */
+   Static site: Leaflet + progressive archive tiles (data/manifest.json + data/tiles/*.json) + Supabase REST. */
 (function () {
   'use strict';
 
@@ -8,8 +8,6 @@
   var SUPABASE_KEY = 'sb_publishable_92JnDDLEAfKkR57raJ5zAg_z8J9DeQA';
   var BUCKET = 'submission-photos';
   var PHOTO_MAX_BYTES = 3 * 1024 * 1024;
-  var DEFAULT_ARCHIVE_LIMIT = 20000;
-  var FILTERED_ARCHIVE_LIMIT = 45000;
 
   var SHAPES = ['light', 'orb', 'disc', 'triangle', 'cylinder', 'formation', 'fireball', 'sphere', 'other', 'unknown'];
   var SHAPE_COLORS = {
@@ -72,6 +70,9 @@
       ok_sent: 'Publicado. Tu reporte ya aparece en el mapa comunitario.',
       archive_note: 'Mostrando {shown} de {total} reportes (los más recientes). Acota con filtros o búsqueda.',
       archive_note_filtered: 'Mostrando {shown} de {total} coincidencias.',
+      archive_note_zoom: 'Vista mundial con {total} reportes en zonas de 10°. Acerca o pulsa una zona para cargar sus puntos.',
+      archive_note_partial: 'Mostrando {shown} de {total} reportes; el mapa carga el área visible al moverte o acercarte.',
+      archive_note_filtered_partial: '{shown} coincidencias cargadas; el resto se añade en unos segundos.',
       loading_community: 'Cargando reportes de la comunidad…',
       empty_community: 'Aún no hay reportes de la comunidad. Sé el primero.',
       error_community: 'No se pudieron cargar los reportes de la comunidad.',
@@ -133,6 +134,9 @@
       ok_sent: 'Published. Your report is already on the community map.',
       archive_note: 'Showing {shown} of {total} reports (most recent). Narrow down with filters or search.',
       archive_note_filtered: 'Showing {shown} of {total} matches.',
+      archive_note_zoom: 'World view with {total} reports in 10° cells. Zoom in or tap a cell to load its points.',
+      archive_note_partial: 'Showing {shown} of {total} reports; the visible area loads as you pan or zoom in.',
+      archive_note_filtered_partial: '{shown} matches loaded; the rest arrives in a few seconds.',
       loading_community: 'Loading community reports…',
       empty_community: 'No community reports yet. Be the first.',
       error_community: 'Could not load community reports.',
@@ -194,6 +198,9 @@
       ok_sent: 'Publicado. Seu relato já aparece no mapa da comunidade.',
       archive_note: 'Mostrando {shown} de {total} relatos (os mais recentes). Refine com filtros ou busca.',
       archive_note_filtered: 'Mostrando {shown} de {total} correspondências.',
+      archive_note_zoom: 'Visão mundial com {total} relatos em células de 10°. Aproxime ou toque numa célula para carregar os pontos.',
+      archive_note_partial: 'Mostrando {shown} de {total} relatos; a área visível carrega ao mover ou aproximar.',
+      archive_note_filtered_partial: '{shown} correspondências carregadas; o resto chega em segundos.',
       loading_community: 'Carregando relatos da comunidade…',
       empty_community: 'Ainda não há relatos da comunidade. Seja o primeiro.',
       error_community: 'Não foi possível carregar os relatos da comunidade.',
@@ -226,7 +233,14 @@
 
   // ---------------------------------------------------------------- state
   var lang = 'es';
-  var DATA = null;
+  var DATA = null;            // manifest (tables + tile index), no rows
+  var MANIFEST_TILES = [];
+  var tiles = {};             // id -> { status: 'loading'|'ok'|'error', data }
+  var ALL_ROWS = [];          // { t: tileId, i: rowIndex } for every loaded tile row
+  var TILE_MIN_ZOOM = 4;      // below this, count bubbles per cell instead of points
+  var aggLayer = null;
+  var allTilesRequested = false;
+  var lastFitKey = '';
   var map = null;
   var archiveLayer = null;
   var communityLayer = null;
@@ -328,6 +342,8 @@
     })) || L.layerGroup();
     map.addLayer(archiveLayer);
     map.addLayer(communityLayer);
+    aggLayer = L.layerGroup().addTo(map);
+    map.on('moveend zoomend', function () { scheduleTiles(); });
 
     window.addEventListener('resize', function () { if (map) map.invalidateSize(); });
   }
@@ -344,32 +360,133 @@
     if (!warn) mapMsgTimer = setTimeout(function () { el.hidden = true; }, 5000);
   }
 
-  // ---------------------------------------------------------------- data
-  function loadArchiveData() {
-    DATA = window.UFO_DATA || null;
-    if (!DATA) return;
-    $('#stat-archive').textContent = fmt(DATA.total);
-    $('#stat-countries').textContent = fmt(DATA.countries.filter(function (c) { return !!c; }).length);
-    // source chips in info section
-    var box = $('#source-chips');
-    if (box) {
-      box.innerHTML = '';
-      DATA.sources.forEach(function (s) {
-        var a = document.createElement('a');
-        a.textContent = sourceLabel(s);
-        a.href = SOURCE_URLS[s] || '#';
-        a.target = '_blank'; a.rel = 'noopener';
-        box.appendChild(a);
-      });
+  // ---------------------------------------------------------------- data (progressive tiles, B1)
+  function isFiltered(f) { return !!(f.q || f.country || f.shape || f.source || f.decade); }
+
+  function tileIntersects(t, latMin, latMax, lngMin, lngMax) {
+    var b = t.bbox; // latMin, lngMin, latMax, lngMax
+    if (b[2] < latMin || b[0] > latMax) return false;
+    // worldCopyJump: the viewport may span longitudes outside [-180, 180]
+    for (var k = -2; k <= 2; k++) {
+      if (b[3] <= lngMax + k * 360 && b[1] >= lngMin + k * 360) return true;
     }
+    return false;
   }
 
-  function rowToObj(i) {
-    var r = DATA.rows[i];
-    var ex = r[6] >= 0 ? DATA.extras[r[6]] : null;
-    var url = r[7] >= 0 && DATA.urls ? DATA.urls[r[7]] : '';
+  function tileData(id) {
+    var cur = tiles[id];
+    return cur && cur.status === 'ok' ? cur.data : null;
+  }
+
+  function ensureTile(t) {
+    var cur = tiles[t.id];
+    if (cur && (cur.status === 'loading' || cur.status === 'ok')) return;
+    tiles[t.id] = { status: 'loading' };
+    var url = t.f + (DATA && DATA.generated ? '?v=' + DATA.generated : '');
+    fetch(url)
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) {
+        tiles[t.id] = { status: 'ok', data: d };
+        for (var i = 0; i < d.r.length; i++) ALL_ROWS.push({ t: t.id, i: i });
+        scheduleRenderArchive();
+      })
+      .catch(function () { tiles[t.id] = { status: 'error' }; });
+  }
+
+  // Search/filters need the whole archive: fetch the remaining tiles in small batches.
+  function ensureAllTiles() {
+    if (allTilesRequested || !MANIFEST_TILES.length) return;
+    allTilesRequested = true;
+    var pending = MANIFEST_TILES.slice();
+    (function pump() {
+      var started = 0;
+      while (started < 4 && pending.length) {
+        var t = pending.shift();
+        var cur = tiles[t.id];
+        if (cur && (cur.status === 'loading' || cur.status === 'ok')) continue;
+        ensureTile(t); started++;
+      }
+      if (pending.length) setTimeout(pump, 60);
+    })();
+  }
+
+  var renderTimer = null;
+  function scheduleRenderArchive() {
+    if (renderTimer) return;
+    renderTimer = setTimeout(function () { renderTimer = null; renderArchive(); }, 50);
+  }
+
+  function scheduleTiles() {
+    if (!DATA || !map) return;
+    if (map.getZoom() < TILE_MIN_ZOOM && !isFiltered(currentFilters())) { renderAggregates(); return; }
+    if (aggLayer) aggLayer.clearLayers();
+    if (isFiltered(currentFilters())) ensureAllTiles();
+    var b = map.getBounds();
+    var latMin = b.getSouth(), latMax = b.getNorth(), lngMin = b.getWest(), lngMax = b.getEast();
+    for (var i = 0; i < MANIFEST_TILES.length; i++) {
+      if (tileIntersects(MANIFEST_TILES[i], latMin, latMax, lngMin, lngMax)) ensureTile(MANIFEST_TILES[i]);
+    }
+    scheduleRenderArchive();
+  }
+
+  // Low zoom: one count bubble per 10° cell, straight from the manifest (no tile downloads).
+  function renderAggregates() {
+    if (!aggLayer || !DATA) return;
+    archiveLayer.clearLayers();
+    aggLayer.clearLayers();
+    for (var i = 0; i < MANIFEST_TILES.length; i++) {
+      // Note: the cell variable must not be called `t`; that shadows the i18n t() used below.
+      var cell = MANIFEST_TILES[i];
+      var size = Math.max(10, Math.min(30, Math.round(6 + Math.log(cell.n) * 4.2)));
+      var m = L.circleMarker([cell.c[0], cell.c[1]], {
+        radius: size, color: '#38BDF8', weight: 1, fillColor: '#38BDF8', fillOpacity: 0.22
+      });
+      m.bindTooltip(fmt(cell.n), { direction: 'top' });
+      m.on('click', (function (tileRef) {
+        return function () { map.fitBounds([[tileRef.bbox[0], tileRef.bbox[1]], [tileRef.bbox[2], tileRef.bbox[3]]], { maxZoom: 6 }); };
+      })(cell));
+      aggLayer.addLayer(m);
+    }
+    lastArchiveStats = { shown: 0, total: DATA.total, filtered: false };
+    var note = $('#archive-note');
+    if (note) note.textContent = t('archive_note_zoom', { total: fmt(DATA.total) });
+  }
+
+  function loadArchiveData() {
+    fetch('data/manifest.json')
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (m) {
+        DATA = m;
+        MANIFEST_TILES = m.tiles || [];
+        tiles = {}; ALL_ROWS = []; allTilesRequested = false; lastFitKey = '';
+        $('#stat-archive').textContent = fmt(DATA.total);
+        $('#stat-countries').textContent = fmt(DATA.countries.filter(function (c) { return !!c; }).length);
+        var box = $('#source-chips');
+        if (box) {
+          box.innerHTML = '';
+          DATA.sources.forEach(function (src) {
+            var a = document.createElement('a');
+            a.textContent = sourceLabel(src);
+            a.href = SOURCE_URLS[src] || '#';
+            a.target = '_blank'; a.rel = 'noopener';
+            box.appendChild(a);
+          });
+        }
+        rebuildFilters();
+        scheduleTiles();
+        renderArchive();
+      })
+      .catch(function () { showMapMsg('No se pudo cargar el archivo de avistamientos.', true); });
+  }
+
+  function rowToObj(ref) {
+    var td = tileData(ref.t);
+    if (!td) return null;
+    var r = td.r[ref.i];
+    var ex = r[6] >= 0 ? td.e[r[6]] : null;
+    var url = r[7] >= 0 && td.u ? td.u[r[7]] : '';
     return {
-      idx: i, lat: r[0] / 1e5, lng: r[1] / 1e5, date: String(r[2] || ''),
+      idx: ref, lat: r[0] / 1e5, lng: r[1] / 1e5, date: String(r[2] || ''),
       shape: DATA.shapes[r[3]] || 'unknown', country: DATA.countries[r[4]] || '', source: DATA.sources[r[5]] || '',
       region: ex ? ex[0] : '', summary: ex ? ex[1] : '', url: safeHttp(url)
     };
@@ -384,7 +501,6 @@
   function rebuildFilters() {
     if (!DATA) return;
     var cSel = $('#country'), sSel = $('#shape'), srcSel = $('#source'), dSel = $('#decade');
-    var prev = { c: cSel.value, s: sSel.value, src: srcSel.value, d: dSel.value };
     function fill(sel, items, labelFn) {
       var cur = sel.value;
       sel.innerHTML = '';
@@ -397,10 +513,9 @@
     var countries = DATA.countryCounts.map(function (x) { return x[0]; });
     countries.sort(function (a, b) { return countryName(a).localeCompare(countryName(b), lang); });
     fill(cSel, countries, function (c) { return countryName(c) + ' (' + c + ')'; });
-    fill(sSel, DATA.shapes.filter(function (s) { return !!s; }), function (s) { return shapeLabel(s); });
-    fill(srcSel, DATA.sources, function (s) { return sourceLabel(s); });
+    fill(sSel, DATA.shapes.filter(function (sh) { return !!sh; }), function (sh) { return shapeLabel(sh); });
+    fill(srcSel, DATA.sources, function (src) { return sourceLabel(src); });
     fill(dSel, DATA.decades.map(function (d) { return String(d); }), function (d) { return d + 's'; });
-    void prev;
   }
 
   function currentFilters() {
@@ -410,17 +525,20 @@
     };
   }
 
-  var archiveRenderToken = 0;
   function renderArchive() {
     if (!DATA || !archiveLayer) return;
     var f = currentFilters();
-    var filtered = !!(f.q || f.country || f.shape || f.source || f.decade);
-    var limit = filtered ? FILTERED_ARCHIVE_LIMIT : DEFAULT_ARCHIVE_LIMIT;
-    var shapes = DATA.shapes, countries = DATA.countries, sources = DATA.sources, extras = DATA.extras;
-    var rows = DATA.rows;
-    var matched = [];
-    for (var i = 0; i < rows.length; i++) {
-      var r = rows[i];
+    var filtered = isFiltered(f);
+    if (!filtered && map && map.getZoom() < TILE_MIN_ZOOM) { renderAggregates(); return; }
+    if (aggLayer) aggLayer.clearLayers();
+    if (filtered) ensureAllTiles();
+    var shapes = DATA.shapes, countries = DATA.countries, sources = DATA.sources;
+    var markers = [];
+    for (var k = 0; k < ALL_ROWS.length; k++) {
+      var ref = ALL_ROWS[k];
+      var td = tileData(ref.t);
+      if (!td) continue;
+      var r = td.r[ref.i];
       if (f.country && countries[r[4]] !== f.country) continue;
       if (f.shape && shapes[r[3]] !== f.shape) continue;
       if (f.source && sources[r[5]] !== f.source) continue;
@@ -429,41 +547,39 @@
         if (y < +f.decade || y > +f.decade + 9) continue;
       }
       if (f.q) {
-        var ex = r[6] >= 0 ? extras[r[6]] : null;
-        var hay = (countries[r[4]] || '') + ' ' + (ex ? ex[0] : '') + ' ' + (shapes[r[3]] || '') + ' ' + (sources[r[5]] || '') + ' ' + (ex && ex[1] ? ex[1].slice(0, 120) : '');
+        var ex = r[6] >= 0 ? td.e[r[6]] : null;
         var code = countries[r[4]] || '';
-        if (hay.toLowerCase().indexOf(f.q) < 0 && countryName(code).toLowerCase().indexOf(f.q) < 0) continue;
+        var hay = (code + ' ' + (ex ? ex[0] : '') + ' ' + (shapes[r[3]] || '') + ' ' + (sources[r[5]] || '') + ' ' + (ex && ex[1] ? ex[1].slice(0, 120) : '')).toLowerCase();
+        if (hay.indexOf(f.q) < 0 && countryName(code).toLowerCase().indexOf(f.q) < 0) continue;
       }
-      matched.push(i);
-      if (filtered && matched.length >= limit) break;
-    }
-    var total = filtered ? matched.length : DATA.total;
-    // Non-filtered: rows are sorted newest-first, so the first `limit` rows are the newest.
-    var take = Math.min(matched.length, limit);
-    var token = ++archiveRenderToken;
-    var markers = new Array(take);
-    for (var j = 0; j < take; j++) {
-      var idx = matched[j], r2 = rows[idx];
-      var shape = shapes[r2[3]] || '';
+      var shape = shapes[r[3]] || '';
       var color = SHAPE_COLORS[shape] || DEFAULT_COLOR;
-      markers[j] = L.marker([r2[0] / 1e5, r2[1] / 1e5], {
+      var m = L.marker([r[0] / 1e5, r[1] / 1e5], {
         icon: L.divIcon({ className: '', html: '<div class="pin" style="background:' + color + '"></div>', iconSize: [10, 10] }),
         keyboard: false
       });
-      markers[j].__idx = idx;
-      markers[j].on('click', function (ev) { openArchiveDetail(this.__idx); });
+      m.__ref = ref;
+      m.on('click', function () { openArchiveDetail(this.__ref); });
+      markers.push(m);
     }
     archiveLayer.clearLayers();
-    archiveLayer.addLayers(markers);
-    if (token !== archiveRenderToken) return;
-    lastArchiveStats = { shown: take, total: total, filtered: filtered };
+    if (markers.length) archiveLayer.addLayers(markers);
+    var shown = markers.length;
+    lastArchiveStats = { shown: shown, total: filtered ? shown : DATA.total, filtered: filtered };
     var note = $('#archive-note');
-    if (note) note.textContent = t(filtered ? 'archive_note_filtered' : 'archive_note', { shown: fmt(take), total: fmt(total) });
-    // For filtered searches the archive layer becomes the focus
-    if (filtered && layer === 'archive' && map) {
+    if (note) {
+      note.textContent = filtered
+        ? t('archive_note_filtered_partial', { shown: fmt(shown) })
+        : t('archive_note_partial', { shown: fmt(shown), total: fmt(DATA.total) });
+    }
+    // Filtered search: once every tile is in, frame the matches once per filter change.
+    if (!filtered) { lastFitKey = ''; return; }
+    var key = [f.q, f.country, f.shape, f.source, f.decade].join('|');
+    if (map && shown > 0 && key !== lastFitKey && ALL_ROWS.length >= DATA.total) {
+      lastFitKey = key;
       try {
-        var b = archiveLayer.getBounds && archiveLayer.getBounds();
-        if (b && b.isValid() && take > 0) map.fitBounds(b.pad(0.2), { maxZoom: 7, animate: true });
+        var bb = archiveLayer.getBounds && archiveLayer.getBounds();
+        if (bb && bb.isValid()) map.fitBounds(bb.pad(0.2), { maxZoom: 7, animate: true });
       } catch (e) { /* ignore */ }
     }
   }
@@ -550,7 +666,12 @@
     $all('[data-layer]').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-layer') === layer ? 'true' : 'false'); });
     $('#archive-panel').hidden = layer !== 'archive';
     $('#community-panel').hidden = layer !== 'community';
-    if (map) { map.removeLayer(archiveLayer); map.removeLayer(communityLayer); map.addLayer(layer === 'archive' ? archiveLayer : communityLayer); }
+    if (map) {
+      map.removeLayer(archiveLayer); map.removeLayer(communityLayer);
+      if (aggLayer) map.removeLayer(aggLayer);
+      if (layer === 'archive') { map.addLayer(archiveLayer); if (aggLayer) map.addLayer(aggLayer); }
+      else map.addLayer(communityLayer);
+    }
   }
 
   // ---------------------------------------------------------------- detail
@@ -571,8 +692,9 @@
     d.appendChild(s); d.appendChild(b); return d;
   }
 
-  function openArchiveDetail(idx) {
-    var o = rowToObj(idx);
+  function openArchiveDetail(ref) {
+    var o = rowToObj(ref);
+    if (!o) return;
     openDetailShell(t('archive_kicker') + ' · ' + sourceLabel(o.source), (o.shape ? shapeLabel(o.shape) + ' · ' : '') + (countryName(o.country) || '—'));
     var body = $('#detail-body');
     var grid = document.createElement('div'); grid.className = 'detail-grid';
