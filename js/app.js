@@ -4,8 +4,8 @@
   'use strict';
 
   // ---------------------------------------------------------------- config
-  var SUPABASE_URL = 'https://fdsgyeqarnvxttivprhj.supabase.co';
-  var SUPABASE_KEY = 'sb_publishable_92JnDDLEAfKkR57raJ5zAg_z8J9DeQA';
+  var SUPABASE_URL = 'https://fzhcwdtabszcmhfdrwlh.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_mpDI2Y5bvY_za5NYjtGACw_4vJ5HV4C';
   var BUCKET = 'submission-photos';
   var PHOTO_MAX_BYTES = 3 * 1024 * 1024;
 
